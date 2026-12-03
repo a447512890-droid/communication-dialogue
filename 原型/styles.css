@@ -440,7 +440,7 @@
 .screen-actions .dialer-call-row{margin:0;padding:12px 24px}.practice-transcript{bottom:225px;height:45%}.screen-actions .account-delete-link{width:100%}
 
 /* Compact first-entry data notice; actions stay visible if the body scrolls. */
-#modal-root.phone-modal .modal.consent-modal{max-width:328px;max-height:calc(100% - 64px);padding:20px 18px 16px;display:flex;flex-direction:column;overflow:hidden}
+#modal-root.phone-modal .modal.consent-modal{width:calc(100% - 20px);max-width:380px;max-height:calc(100% - 24px);padding:20px 18px 16px;display:flex;flex-direction:column;overflow:hidden}
 #modal-root.phone-modal .consent-modal h2{font-size:18px;line-height:1.4;margin:0 0 12px;flex:none}
 .consent-modal [data-consent-dialog]{min-height:0;overflow:auto;overscroll-behavior:contain}
 #modal-root.phone-modal .consent-modal p{font-size:13px;line-height:1.65;margin:0 0 10px}
@@ -547,3 +547,6 @@
 
 /* 统一应用 Logo，保持原始图片比例 */
 img.app-brand-image{display:block;object-fit:contain;background:transparent;padding:0;flex-shrink:0}img.membership-logo.app-brand-image{border-radius:17px;box-shadow:none}.doc-brand-logo{display:block;object-fit:contain;border-radius:10px;margin-bottom:12px}
+
+.consent-ai-services{list-style:none;margin:0 0 12px;padding:0;overflow-wrap:anywhere;font-size:13px;line-height:1.55}
+.consent-ai-services li{padding:8px 0;border-bottom:1px solid var(--border)}

@@ -57,14 +57,21 @@ const SAMPLE_TRANSCRIPT=[{"speaker": "我", "time": "00:08", "text": "您好，�
 SAMPLE_TRANSCRIPT.forEach(t=>{t.gender=t.speaker==='我'?'男':'未知';t.emotion=t.speaker==='我'?'平静':'未知'});
 let calls=[{id:'c-negotiation',name:'张三',phone:'13800000000',date:'10月19日 10:30',status:'untranscribed',transcript:[]},{id:'c-pending',name:'李四',phone:'13900000000',date:'10月18日 16:15',status:'untranscribed',transcript:[]},{id:'c-recording-pending',name:'王五',phone:'13700000000',date:'10月17日 09:10',status:'recording_pending',transcript:[]}];
 let contacts=[{name:'张三',organization:'体验课程服务',phones:['13800000000']},{name:'李四',organization:'健身服务',phones:['13900000000']}];
-const DATA_CONSENT_VERSION='2026-10-19-v1';
+const DATA_CONSENT_VERSION='2026-12-03-v2';
 const DATA_CONSENT_KEY='business-trainer-data-consent';
 function readDataConsent(){try{const value=JSON.parse(localStorage.getItem(DATA_CONSENT_KEY)||'null');return value&&value.version===DATA_CONSENT_VERSION&&['accepted','declined','withdrawn'].includes(value.status)?value:{status:'unknown',version:DATA_CONSENT_VERSION}}catch{return {status:'unknown',version:DATA_CONSENT_VERSION}}}
 let dataConsent=readDataConsent();
 window.hasDataProcessingConsent=()=>dataConsent.status==='accepted'&&dataConsent.version===DATA_CONSENT_VERSION;
 function recordDataConsent(status){dataConsent={status,version:DATA_CONSENT_VERSION,recorded_at:new Date().toISOString()};try{localStorage.setItem(DATA_CONSENT_KEY,JSON.stringify(dataConsent))}catch{toast('本机无法保存授权选择，下次可能需要重新确认')}}
 const providerLinks=()=>`<div class="consent-links"><a href="https://terms.alicdn.com/legal-agreement/terms/common_product_agreement/20260423150805928/20260423150805928.html" target="_blank" rel="noopener">千问隐私政策</a><a href="https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20260423145804812/20260423145804812.html" target="_blank" rel="noopener">千问服务协议</a><a href="https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms?lang=zh" target="_blank" rel="noopener">火山方舟服务条款</a><a href="https://docs.volcengine.com/docs/Legalagreements/VolcanoEnginesPrivacyPolicy?lang=zh" target="_blank" rel="noopener">火山引擎隐私政策</a></div>`;
-function dataConsentCopy(){return `<p>使用AI演练、转写和复盘时，必要的语音、录音、对话及目标将发送至千问或豆包，仅用于提供相应功能。</p><div class="consent-agreements"><button type="button" class="consent-privacy-link" data-action="consent-read-privacy">本应用隐私政策</button>${providerLinks()}</div>`}
+function dataConsentCopy(){return `<p>经你同意后，使用下列功能时，我们会向对应的第三方 AI 服务发送以下数据：</p>
+<ul class="consent-ai-services">
+<li><strong>AI 对话演练</strong><br>通义云启（杭州）信息技术有限公司 · 通义千问（qwen3.8-omni-flash-realtime）。开始演练后，发送演练目标信息和实时麦克风语音，用于语音回复及对话转写。</li>
+<li><strong>演练总结与评分</strong><br>北京火山引擎科技有限公司 · 火山方舟豆包（doubao-seed-2-0-mini-260428）。点击生成后，发送演练目标信息及完整对话转写，用于生成总结和五维评分。</li>
+<li><strong>实战录音转写</strong><br>北京火山引擎科技有限公司 · 豆包录音文件识别 2.0。点击转写后，提交所选通话录音的受控访问地址及必要任务参数，用于识别录音并生成文字及识别标签。</li>
+<li><strong>实战复盘与评分</strong><br>北京火山引擎科技有限公司 · 火山方舟豆包（doubao-seed-2-0-mini-260428）。确认复盘后，发送关联演练目标信息和实战通话转写，用于生成复盘和五维评分。</li>
+</ul>
+<p>演练目标信息包括场景、双方角色、沟通目的、背景和备注。点击「同意并继续」即允许上述数据处理。</p><div class="consent-agreements"><button type="button" class="consent-privacy-link" data-action="consent-read-privacy">本应用隐私政策</button>${providerLinks()}</div>`}
 function showDataConsent(){modal('语音与数据处理说明',`<div data-consent-dialog>${moduleButton('consentPolicyLinks')}${dataConsentCopy()}</div>`,action('同意并继续','accept-data-consent'));$('#modal-root .modal').classList.add('consent-modal');const cancel=$('#modal-root [data-action="close-modal"]');cancel.textContent='暂不同意';cancel.dataset.action='decline-data-consent'}
 function requireDataConsent(){if(window.hasDataProcessingConsent())return true;showDataConsent();return false}
 function stopAiWorkForConsent(){if(state.sessionStarted)finishSession();clearTimeout(analysisTimer);clearTimeout(transcriptTimer);if(state.reviewStatus==='running')state.reviewStatus='failed';for(const call of calls)if(call.status==='transcribing')call.status='failed'}
