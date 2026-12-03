@@ -71,7 +71,7 @@ function dataConsentCopy(){return `<p>经你同意后，使用下列功能时，
 <li><strong>实战录音转写</strong><br>北京火山引擎科技有限公司 · 豆包录音文件识别 2.0。点击转写后，提交所选通话录音的受控访问地址及必要任务参数，用于识别录音并生成文字及识别标签。</li>
 <li><strong>实战复盘与评分</strong><br>北京火山引擎科技有限公司 · 火山方舟豆包（doubao-seed-2-0-mini-260428）。确认复盘后，发送关联演练目标信息和实战通话转写，用于生成复盘和五维评分。</li>
 </ul>
-<p>演练目标信息包括场景、双方角色、沟通目的、背景和备注。点击「同意并继续」即允许上述数据处理。</p><div class="consent-agreements"><button type="button" class="consent-privacy-link" data-action="consent-read-privacy">本应用隐私政策</button>${providerLinks()}</div>`}
+<div class="consent-agreements"><button type="button" class="consent-privacy-link" data-action="consent-read-privacy">本应用隐私政策</button>${providerLinks()}</div>`}
 function showDataConsent(){modal('语音与数据处理说明',`<div data-consent-dialog>${moduleButton('consentPolicyLinks')}${dataConsentCopy()}</div>`,action('同意并继续','accept-data-consent'));$('#modal-root .modal').classList.add('consent-modal');const cancel=$('#modal-root [data-action="close-modal"]');cancel.textContent='暂不同意';cancel.dataset.action='decline-data-consent'}
 function requireDataConsent(){if(window.hasDataProcessingConsent())return true;showDataConsent();return false}
 function stopAiWorkForConsent(){if(state.sessionStarted)finishSession();clearTimeout(analysisTimer);clearTimeout(transcriptTimer);if(state.reviewStatus==='running')state.reviewStatus='failed';for(const call of calls)if(call.status==='transcribing')call.status='failed'}
